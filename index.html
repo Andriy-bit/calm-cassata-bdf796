@@ -98,6 +98,7 @@ footer{font-size:.75rem;opacity:.55;margin-top:26px}
       if(remaining === 0){
         document.getElementById('game').classList.add('hidden');
         document.getElementById('finish').classList.remove('hidden');
+        setTimeout(showSecretFinal, 2500);
       } else {
         counter.textContent = 'Залишилося коробок: ' + remaining;
         sub.textContent = 'Чудово! Відкривай наступну 💝';
@@ -114,5 +115,69 @@ footer{font-size:.75rem;opacity:.55;margin-top:26px}
   gift.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){e.preventDefault();openBox();} });
 })();
 </script>
+  <style>
+#secret-final {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:linear-gradient(135deg,#ffb6d9,#ff69b4);
+  color:white;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+  font-size:26px;
+  font-weight:bold;
+}
+#secret-final button {
+  background:white;
+  color:#ff1493;
+  border:0;
+  border-radius:25px;
+  padding:15px 25px;
+  font-size:20px;
+  margin-top:25px;
+}
+</style>
+
+<div id="secret-final">
+  <div id="secret-text"></div>
+  <button id="secret-btn" onclick="secretNext()">Далі 😏</button>
+</div>
+
+<script>
+let secretStep = 0;
+
+function showSecretFinal() {
+  secretStep = 0;
+  document.getElementById('secret-final').style.display='flex';
+  document.getElementById('secret-text').innerHTML =
+    'Стривай... 👀<br><br>Ти ще не до кінця оглянула коробку!';
+}
+
+function secretNext() {
+  secretStep++;
+
+  const messages = [
+    'Ану потряси її... 🤫',
+    'Ой, здається, там щось є на дні! 👀',
+    'Подивись уважніше... 😂',
+    'А ОСЬ І СЮРПРИЗ!<br><br>🖕🏻😂'
+  ];
+
+  if(secretStep <= messages.length) {
+    document.getElementById('secret-text').innerHTML =
+      messages[secretStep-1];
+
+    document.getElementById('secret-btn').textContent =
+      secretStep === messages.length ? 'Закрити 😂' : 'Далі 😏';
+  } else {
+    document.getElementById('secret-final').style.display='none';
+  }
+}
+</script>
+
 </body>
 </html>
